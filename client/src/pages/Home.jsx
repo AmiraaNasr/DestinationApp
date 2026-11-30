@@ -73,13 +73,13 @@ function Home() {
           check flight times, and start planning your perfect trip today.
         </p>
         <Link to="/destinations" className="btn btn-primary btn-lg px-5 rounded-pill fw-semibold shadow-sm">
-          🌍 Explore Destinations
+          Explore Destinations
         </Link>
       </div>
 
       {/* ── IMAGE CAROUSEL ───────────────────────────── */}
       <h3 className="fw-bold mb-3" style={{ color: '#92400e' }}>
-        🗺️ Popular Destinations
+         Popular Destinations
       </h3>
 
       <Carousel
@@ -105,7 +105,7 @@ function Home() {
 
       {/* ── WHY TRAVELTIME SECTION ───────────────────── */}
       <h3 className="fw-bold mb-4 text-center" style={{ color: '#92400e' }}>
-        ☀️ Why TravelTime?
+         Why TravelTime?
       </h3>
       <Row className="g-4 mb-5">
         <Col md={4}>
