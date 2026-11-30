@@ -1,30 +1,48 @@
 import { Navbar as BsNavbar, Nav, Container } from 'react-bootstrap';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 function Navbar() {
+  const location = useLocation();
+
   return (
-    <BsNavbar bg="white" expand="lg" className="border-bottom shadow-sm py-3">
+    <BsNavbar expand="lg" className="warm-navbar py-3">
       <Container>
-        {/* Brand name linking to Home */}
-        <BsNavbar.Brand as={Link} to="/" className="fw-bold text-primary fs-4">
-          TravelTime
+        {/* Brand with plane icon */}
+        <BsNavbar.Brand as={Link} to="/" style={{ color: '#f97316', fontWeight: 700, fontSize: '1.5rem' }}>
+          ✈️ TravelTime
         </BsNavbar.Brand>
 
         <BsNavbar.Toggle aria-controls="main-navbar" />
 
         <BsNavbar.Collapse id="main-navbar">
-          <Nav className="ms-auto gap-2">
-            <Nav.Link as={Link} to="/" className="fw-medium">
-              Home
+          <Nav className="ms-auto gap-1">
+            <Nav.Link
+              as={Link}
+              to="/"
+              className={location.pathname === '/' ? 'active' : ''}
+            >
+              🏠 Home
             </Nav.Link>
-            <Nav.Link as={Link} to="/destinations" className="fw-medium">
-              Destinations
+            <Nav.Link
+              as={Link}
+              to="/destinations"
+              className={location.pathname === '/destinations' ? 'active' : ''}
+            >
+              🌍 Destinations
             </Nav.Link>
-            <Nav.Link as={Link} to="/about" className="fw-medium">
-              About
+            <Nav.Link
+              as={Link}
+              to="/about"
+              className={location.pathname === '/about' ? 'active' : ''}
+            >
+              ℹ️ About
             </Nav.Link>
-            <Nav.Link as={Link} to="/contact" className="fw-medium">
-              Contact
+            <Nav.Link
+              as={Link}
+              to="/contact"
+              className={location.pathname === '/contact' ? 'active' : ''}
+            >
+              📩 Contact
             </Nav.Link>
           </Nav>
         </BsNavbar.Collapse>

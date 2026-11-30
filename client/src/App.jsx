@@ -24,9 +24,12 @@ function App() {
           </Routes>
         </main>
 
-        {/* Simple footer */}
-        <footer className="bg-white border-top py-3 text-center text-muted small">
-          TravelTime &copy; 2026 - Travel Destinations App
+        {/* Simple warm footer */}
+        <footer
+          className="py-3 text-center small"
+          style={{ background: '#fff7ed', borderTop: '1px solid #fde8cc', color: '#78350f' }}
+        >
+          ✈️ TravelTime &copy; 2026 — Explore the World
         </footer>
       </div>
     </BrowserRouter>

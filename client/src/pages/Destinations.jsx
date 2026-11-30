@@ -137,42 +137,64 @@ function Destinations() {
       {/* Page header and Add Destination button */}
       <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
         <div>
-          <h2 className="fw-bold mb-1">Travel Destinations</h2>
-          <p className="text-muted mb-0">Browse, search, add, edit, or delete destinations</p>
+          <h2 className="fw-bold mb-1" style={{ color: '#1c0a00' }}>
+            🌍 Travel Destinations
+          </h2>
+          <p style={{ color: '#78350f' }} className="mb-0">
+            Browse, search, add, edit, or delete destinations
+          </p>
         </div>
 
-        <Button variant="primary" onClick={handleOpenAdd}>
-          + Add Destination
+        <Button variant="primary" className="rounded-pill px-4 fw-semibold shadow-sm" onClick={handleOpenAdd}>
+          ✈️ Add Destination
         </Button>
       </div>
 
-      {/* Search input and rating filter */}
-      <Row className="g-3 mb-4 bg-white p-3 rounded-3 border shadow-sm">
-        <Col md={8}>
+      {/* Search input, rating filter, and Reset button */}
+      <Row className="g-3 mb-4 p-3 rounded-3 filter-bar align-items-center">
+        <Col md={6}>
           <Form.Control
             type="text"
-            placeholder="Search destinations by title..."
+            placeholder="🔍 Search destinations by title..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
+            style={{ borderColor: '#fde8cc' }}
           />
         </Col>
 
         <Col md={4}>
-          <Form.Select value={rating} onChange={(e) => setRating(e.target.value)}>
-            <option value="all">All Ratings</option>
-            <option value="5">5 Stars</option>
-            <option value="4">4 Stars</option>
-            <option value="3">3 Stars</option>
-            <option value="2">2 Stars</option>
-            <option value="1">1 Star</option>
+          <Form.Select
+            value={rating}
+            onChange={(e) => setRating(e.target.value)}
+            style={{ borderColor: '#fde8cc' }}
+          >
+            <option value="all">⭐ All Ratings</option>
+            <option value="5">★★★★★ 5 Stars</option>
+            <option value="4">★★★★☆ 4 Stars</option>
+            <option value="3">★★★☆☆ 3 Stars</option>
+            <option value="2">★★☆☆☆ 2 Stars</option>
+            <option value="1">★☆☆☆☆ 1 Star</option>
           </Form.Select>
+        </Col>
+
+        {/* Reset Filters button — only visible when filters are active */}
+        <Col md={2}>
+          <Button
+            variant="outline-secondary"
+            className="w-100 fw-semibold"
+            style={{ borderColor: '#fde8cc', color: '#78350f' }}
+            onClick={() => { setSearch(''); setRating('all'); }}
+            disabled={search === '' && rating === 'all'}
+          >
+            🔄 Reset
+          </Button>
         </Col>
       </Row>
 
       {/* Destinations grid */}
       {filteredDestinations.length === 0 ? (
-        <div className="text-center bg-white p-5 rounded-3 border">
-          <p className="text-muted mb-0">
+        <div className="text-center p-5 rounded-3" style={{ background: '#fff7ed', border: '1px solid #fde8cc' }}>
+          <p style={{ color: '#78350f' }} className="mb-0">
             No destinations match your search. Click "Add Destination" to create one.
           </p>
         </div>
@@ -192,8 +214,10 @@ function Destinations() {
 
       {/* Add / Edit Destination Modal */}
       <Modal show={showModal} onHide={handleCloseModal} centered>
-        <Modal.Header closeButton>
-          <Modal.Title>{editId ? 'Edit Destination' : 'Add Destination'}</Modal.Title>
+        <Modal.Header closeButton style={{ background: '#fff7ed', borderBottom: '1px solid #fde8cc' }}>
+          <Modal.Title style={{ color: '#c2410c', fontWeight: 700 }}>
+            {editId ? '✏️ Edit Destination' : '✈️ Add Destination'}
+          </Modal.Title>
         </Modal.Header>
 
         <Form onSubmit={handleSubmit}>
@@ -314,12 +338,12 @@ function Destinations() {
             </Form.Group>
           </Modal.Body>
 
-          <Modal.Footer>
-            <Button variant="secondary" onClick={handleCloseModal}>
+          <Modal.Footer style={{ background: '#fff7ed', borderTop: '1px solid #fde8cc' }}>
+            <Button variant="outline-secondary" onClick={handleCloseModal}>
               Cancel
             </Button>
-            <Button variant="primary" type="submit">
-              {editId ? 'Save Changes' : 'Add Destination'}
+            <Button variant="primary" type="submit" className="fw-semibold">
+              {editId ? '💾 Save Changes' : '✈️ Add Destination'}
             </Button>
           </Modal.Footer>
         </Form>
